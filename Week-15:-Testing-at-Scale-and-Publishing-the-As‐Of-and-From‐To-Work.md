@@ -3,8 +3,8 @@ Organization: OSGeo / istSOS4
 Contributor: Bhudev Bhanpuriya  
 Mentors: Massimiliano Cannata, Daniele Strigaro, Claudio Primerano
 
-I performed the following tasks during this week:
-
+---
+### Task Completed
 Testing with longer histories: The demo data has at most a few versions per entity, so I created three test stations through the API: one with five varied edits, one with a location and three Datastreams, and one with 120 versions. This exposed problems the demo data could not, all now fixed:
 - **Same-second edits merged.** The API reports validity to the second, so edits made within the same second looked identical, and 120 versions were merged into 3. Versions are now told apart and ordered by their commit.
 - **"held 0 min".** Versions that lasted a few seconds showed this. Durations now go down to seconds.
@@ -40,7 +40,9 @@ Deleted readings in snapshot comparison: Traced what the comparison shows when r
 
 Verification and testing: Both branches type-check cleanly and independently with tsc --noEmit, so the As-Of pull request builds without any From-To code. The seeded histories, including the 120-version station, were exercised in the browser. ESLint cannot run on the project's base branch, because of a configuration error that has been fixed on main but not on `GSoC_2026-TimeTravel`.
 
-Details can be found in:
+---
+
+### Details can be found in:
 
 Pull Request #37 (As-Of time-travel UI): https://github.com/istSOS/istSOS4-gui/pull/37
 
@@ -52,11 +54,12 @@ Address the maintainer's feedback from testing both pull requests.
 
 Resolve the conflicts with upstream main on the As-Of branch, where they belong.
 
-Am I blocked on anything?
+---
+### Am I blocked on anything?
 
 No, currently I do not have any blocking issues. The conflicts in PR #39 come from the new role-based checks on main and will be resolved on the As-Of branch.
 
---
+---
 
 Regards,
 
