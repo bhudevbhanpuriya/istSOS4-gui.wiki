@@ -3,6 +3,9 @@ Organization: OSGeo / istSOS4
 Contributor: Bhudev Bhanpuriya  
 Mentors: Massimiliano Cannata, Daniele Strigaro, Claudio Primerano
 
+---
+### Task Completed
+
 I performed the following tasks during this week. The maintainer tested both pull requests and reported four issues: three are fixed below, and the fourth was diagnosed and prototyped.
 
 Thing positions in As-Of mode: After a Thing's Location was changed, a snapshot from before the change still drew its marker at the current position. There were two causes:
@@ -46,7 +49,8 @@ Branches and reply: Synced my fork's main with upstream, rebased the From-To bra
 
 Verification and testing: To reproduce the location report, I created two test Things through the API, one moved between two Locations and one deleted. I checked the map at each step in a headless browser, using the actual marker coordinates. The marker followed every move and correction, and the deleted Thing was reported. The change counts matched counts taken directly from the database in 20 of 20 cases, including windows ending on the exact second of an edit. With all fixes running together on the application, 28 of 28 checks passed with no console errors, and tsc --noEmit is clean.
 
-Details can be found in:
+---
+### Details can be found in:
 
 Pull Request #37 (As-Of time-travel UI): https://github.com/istSOS/istSOS4-gui/pull/37
 
@@ -60,11 +64,12 @@ Show who made each change, by making commit authors readable and clickable in th
 
 Keep both branches up to date with main for the maintainer's testing.
 
-Am I blocked on anything?
+---
+### Am I blocked on anything?
 
 No, currently I do not have any blocking issues. One limitation needs a backend change. Deleting a Thing also deletes its links to Locations, which are not versioned, so a deleted Thing's past position cannot be recovered. Versioning the Thing–Location link, or keeping it on delete, would solve this.
 
---
+---
 
 Regards,
 
