@@ -2,9 +2,9 @@ Project: Time-Travel Data Access and Versioning UI for istSOS Web Administration
 Organization: OSGeo / istSOS4  
 Contributor: Bhudev Bhanpuriya  
 Mentors: Massimiliano Cannata, Daniele Strigaro, Claudio Primerano
+---
 
-I performed the following tasks during this week:
-
+### Task completed
 History page: Added the page at `/history/<entity>(id)`. It reads the window from the address and validates it on the server. The header shows the entity, its type, the window and the number of versions found, with a button to copy the link. The As-Of control is hidden on this page, because `$as_of` and `$from_to` cannot be combined, and history is a page rather than a mode of the whole application. (Commits 468465e and acf471a, PR #39)
 
 All nine versioned entity types: The page works for Things, Locations, HistoricalLocations, Datastreams, Sensors, ObservedProperties, FeaturesOfInterest, Networks and Observations. A small registry describes each type, including how to title one of its versions, since HistoricalLocations and Observations have no name. HistoricalLocations are titled by their time, and Observations by result and phenomenonTime. Types that keep no history, such as Commits, are recognised before any request is made. (Commits e16a11c and 468465e, PR #39)
@@ -40,23 +40,26 @@ Mentor meeting: Prepared a walkthrough of the As-Of, comparison, quality and Fro
 
 Verification and testing: tsc --noEmit is clean. Each part of the page was exercised in a real browser: all nine entity types, the comparison on an Observation with three versions, filtering, swapping, collapsing groups and reloading a shared link. I checked the chart changes with a headless render. Zooming into a short range re-fitted the y-axis from 0–10,000,000 to the 18–22 range of the zoomed values.
 
-Details can be found in:
+---
+### Details can be found in:
 
 Pull Request #39 (From-To entity history): https://github.com/istSOS/istSOS4-gui/pull/39
 
 Pull Request #37 (As-Of time-travel UI): https://github.com/istSOS/istSOS4-gui/pull/37
 
-What do I plan to do next week?
+---
+### What do I plan to do next week?
 
 Test the history page with much longer histories than the demo data provides.
 
 Push the observation quality and provenance work to the As-Of pull request, and open the From-To pull request.
 
-Am I blocked on anything?
+---
+### Am I blocked on anything?
 
 No, currently I do not have any blocking issues. The questions on deletions and on `$from_to` error codes are still open. I would also like to confirm whether history of the observation data itself is in scope for this project.
 
---
+---
 
 Regards,
 Bhudev
